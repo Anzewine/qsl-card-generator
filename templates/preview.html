@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Vista previa QSL{% endblock %}
+
+{% block content %}
+  <section class="preview-wrap">
+    <article class="qsl-card" aria-label="Tarjeta QSL">
+      <header class="qsl-header">
+        <img
+          class="qsl-header-image"
+          src="{{ url_for('static', filename='img/qsl-header.png') }}?v=clean"
+          alt="ARGENTINA LU9 AIS"
+        >
+        <div class="qsl-personal">
+          <p class="qsl-name">Jos&eacute; Alejandro Anzevino</p>
+          <p class="qsl-info">CQ ZONE: 13 - ITU ZONE: 14 Grid loc. GF05 sk</p>
+          <p class="qsl-email">lu9ais.alejandro@gmail.com</p>
+        </div>
+      </header>
+
+      <section class="qso-table-section">
+        <table class="qso-table qsl-table">
+          <colgroup>
+            <col class="date-col">
+            <col class="date-col">
+            <col class="year-col">
+            <col class="utc-col">
+            <col class="call-col">
+            <col class="band-col">
+            <col class="rst-col">
+            <col class="mode-col">
+            <col class="qsl-col">
+          </colgroup>
+          <thead>
+            <tr class="qso-title-row">
+              <th colspan="9" class="qsl-title">CONFIRM QSO WITH:</th>
+            </tr>
+            <tr>
+              <th colspan="3" class="qsl-group">DATE</th>
+              <th colspan="2" class="qsl-group">QTR</th>
+              <th rowspan="2" class="qsl-group">BANDA /<br>FRECUENCY</th>
+              <th rowspan="2" class="qsl-group">RST</th>
+              <th rowspan="2" class="qsl-group">MODE</th>
+              <th rowspan="2" class="qsl-group">QSL</th>
+            </tr>
+            <tr>
+              <th class="qsl-sub">DAY</th>
+              <th class="qsl-sub">MON</th>
+              <th class="qsl-sub">YEAR</th>
+              <th class="qsl-sub">UTC</th>
+              <th class="qsl-sub">LU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="qsl-data">
+              <td>{{ qso.day }}</td>
+              <td>{{ qso.month }}</td>
+              <td>{{ qso.year }}</td>
+              <td>{{ qso.utc }}</td>
+              <td>{{ qso.contacted_call }}</td>
+              <td>{{ qso.band_frequency }}</td>
+              <td>{{ qso.rst }}</td>
+              <td>{{ qso.mode }}</td>
+              <td class="qsl-confirm">
+                <span class="qsl-options" aria-label="QSL {{ qso.qsl_type }}">
+                  <span class="qsl-choice {% if qso.qsl_type == 'PSE' %}is-selected{% endif %}">
+                    <span>PSE</span>
+                    <span class="qsl-mark" aria-hidden="true"></span>
+                  </span>
+                  <span class="qsl-choice {% if qso.qsl_type == 'THX' %}is-selected{% endif %}">
+                    <span>THX</span>
+                    <span class="qsl-mark" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <nav class="preview-actions" aria-label="Acciones de vista previa">
+      <a class="back-link" href="{{ url_for('index') }}">Volver</a>
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </nav>
+  </section>
+{% endblock %}

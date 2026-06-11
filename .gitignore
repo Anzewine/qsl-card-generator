@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local configuration and secrets
+.env
+.env.*
+instance/
+
+# Editor/project files
+.vscode/
+.idea/
+
+# Generated output and logs
+output/
+logs/
+*.log
+
+# Local-only image backups
+static/img/*-original.*
+
+# OS/system temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+~$*

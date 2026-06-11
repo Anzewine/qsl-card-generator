@@ -1,0 +1,524 @@
+/* 1. Layout general */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --qsl-blue: #5fb6e6;
+  --qsl-blue-dark: #0f3f70;
+  --qsl-blue-border: #78bfe8;
+  --qsl-blue-soft: #eaf7fd;
+  --qsl-blue-soft-2: #f5fbfe;
+  --qsl-border: #b9dff2;
+  --qsl-text: #0f3558;
+  --qsl-bg: #ffffff;
+  --qsl-shadow: rgba(15, 63, 112, 0.14);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.panel {
+  width: min(100%, 820px);
+  padding: 32px;
+  border: 1px solid #d7dee7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.panel h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.panel p {
+  margin: 0;
+  color: #52616f;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.preview-wrap {
+  width: min(100%, 1120px);
+}
+
+/* 2. Formulario */
+.error-message {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #f4b4b4;
+  border-radius: 6px;
+  color: #8a1f1f;
+  background: #fff1f1;
+}
+
+.qso-form {
+  margin-top: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #26323f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid #c8d2dc;
+  border-radius: 6px;
+  color: #1f2933;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 400;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #7aa7d9;
+  outline-offset: 2px;
+  border-color: #7aa7d9;
+}
+
+/* 3. Tarjeta QSL */
+.qsl-card {
+  width: 100%;
+  aspect-ratio: 1.58 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 24px 30px 30px;
+  border: 1px solid rgba(120, 191, 232, 0.45);
+  border-radius: 18px;
+  color: var(--qsl-text);
+  background: var(--qsl-bg);
+  box-shadow: 0 18px 42px var(--qsl-shadow);
+}
+
+.qsl-header {
+  text-align: center;
+}
+
+.qsl-header-image {
+  display: block;
+  width: min(100%, 980px);
+  height: auto;
+  margin: 0 auto 16px;
+}
+
+.qsl-personal {
+  text-align: center;
+}
+
+.qsl-name {
+  margin: 0 0 7px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.qsl-info,
+.qsl-email {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.qsl-email {
+  margin-top: 5px;
+}
+
+/* 4. Tabla QSO */
+.qso-table-section {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: 1px solid rgba(120, 191, 232, 0.45);
+  border-radius: 16px;
+  background: var(--qsl-bg);
+  box-shadow: 0 10px 28px rgba(15, 63, 112, 0.1);
+}
+
+.qso-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 1.5px solid var(--qsl-blue-border);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--qsl-text);
+  background: var(--qsl-bg);
+}
+
+/* Column widths keep the printed QSO row stable. */
+.date-col {
+  width: 8%;
+}
+
+.year-col {
+  width: 10%;
+}
+
+.utc-col {
+  width: 11%;
+}
+
+.call-col {
+  width: 17%;
+}
+
+.band-col {
+  width: 17%;
+}
+
+.rst-col {
+  width: 8%;
+}
+
+.mode-col {
+  width: 11%;
+}
+
+.qsl-col {
+  width: 10%;
+}
+
+.qso-table th,
+.qso-table td {
+  border: 0;
+  border-right: 1px solid var(--qsl-border);
+  border-bottom: 1px solid var(--qsl-border);
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--qsl-text);
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.qso-table th:last-child,
+.qso-table td:last-child {
+  border-right: 0;
+}
+
+.qso-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.qso-table th {
+  color: var(--qsl-blue-dark);
+  font-weight: 700;
+  background: var(--qsl-blue-soft-2);
+}
+
+.qso-title-row th {
+  height: 46px;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 17px;
+  letter-spacing: 0.4px;
+}
+
+.qso-table td {
+  height: 62px;
+  font-weight: 700;
+}
+
+.qsl-title {
+  color: #ffffff !important;
+  background: var(--qsl-blue) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+}
+
+.qsl-group {
+  color: var(--qsl-blue-dark) !important;
+  background: linear-gradient(180deg, var(--qsl-blue-soft), #ffffff) !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+}
+
+.qsl-sub {
+  color: var(--qsl-blue-dark) !important;
+  background: var(--qsl-blue-soft-2) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+}
+
+.qsl-data td {
+  color: var(--qsl-text);
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.qsl-confirm {
+  color: var(--qsl-blue-dark) !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.qsl-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  justify-items: center;
+}
+
+.qsl-choice {
+  display: inline-grid;
+  grid-template-columns: auto 14px;
+  align-items: center;
+  gap: 6px;
+  min-width: 58px;
+  padding: 0;
+  border: 0;
+  color: var(--qsl-blue-dark);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.qsl-mark {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--qsl-blue-dark);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.qsl-choice.is-selected {
+  color: var(--qsl-blue-dark);
+  background: transparent;
+}
+
+.qsl-choice.is-selected .qsl-mark {
+  background: var(--qsl-blue-dark);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+/* 5. Botones */
+button,
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #1f5f99;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.back-link:hover {
+  background: #174a78;
+}
+
+.preview-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.preview-actions button,
+.preview-actions .back-link {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 18px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qsl-card {
+    min-width: 760px;
+    padding: 28px 32px 32px;
+  }
+
+  .qsl-header-image {
+    width: min(100%, 700px);
+  }
+
+  .preview-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* 6. Impresion */
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+  }
+
+  *,
+  *::before,
+  *::after {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page {
+    min-height: calc(100vh - 16mm);
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+
+  .preview-wrap {
+    width: 100%;
+    display: grid;
+    place-items: center;
+    overflow: visible;
+  }
+
+  .qsl-card {
+    width: 265mm;
+    min-height: 172mm;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    padding: 8mm 10mm 9mm;
+    border: 1pt solid rgba(120, 191, 232, 0.65);
+    border-radius: 5mm;
+    box-shadow: none;
+    justify-content: flex-start;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .qsl-header-image {
+    width: 225mm;
+    margin-bottom: 5mm;
+  }
+
+  .qsl-name {
+    font-size: 17pt;
+  }
+
+  .qsl-info,
+  .qsl-email {
+    font-size: 12pt;
+  }
+
+  .qsl-email {
+    margin-top: 1mm;
+  }
+
+  .qso-table-section {
+    margin-top: 8mm;
+    padding: 3mm;
+    border: 1pt solid rgba(120, 191, 232, 0.65);
+    border-radius: 4mm;
+    box-shadow: none;
+  }
+
+  .qso-table {
+    border: 1.5pt solid var(--qsl-blue-border);
+    border-radius: 3mm;
+  }
+
+  .qso-table th,
+  .qso-table td {
+    border-right: 0.8pt solid var(--qsl-border);
+    border-bottom: 0.8pt solid var(--qsl-border);
+    padding: 4pt 3pt;
+    font-size: 10pt;
+  }
+
+  .qso-title-row th {
+    height: 9mm;
+    font-size: 12pt;
+  }
+
+  .qso-table td {
+    height: 14mm;
+  }
+
+  .qsl-options {
+    gap: 2mm;
+  }
+
+  .qsl-choice {
+    grid-template-columns: auto 3.8mm;
+    gap: 2mm;
+    min-width: 16mm;
+    font-size: 10pt;
+  }
+
+  .qsl-mark {
+    width: 3.8mm;
+    height: 3.8mm;
+    border-width: 1.4pt;
+  }
+
+  .qsl-choice.is-selected .qsl-mark {
+    box-shadow: inset 0 0 0 1pt #ffffff;
+  }
+
+  .qsl-header,
+  .qso-table-section,
+  .qso-table,
+  .qso-table thead,
+  .qso-table tbody,
+  .qso-table tr,
+  .qso-table th,
+  .qso-table td {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  button,
+  .back-link,
+  .preview-actions,
+  .qso-form,
+  .error-message {
+    display: none;
+  }
+}

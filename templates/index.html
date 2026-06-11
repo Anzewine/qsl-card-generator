@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Generador de tarjetas QSL{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>Generador de tarjetas QSL</h1>
+    <p>Cargue los datos del QSO para generar una vista previa de la tarjeta.</p>
+
+    {% if error %}
+      <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <form class="qso-form" method="POST" action="{{ url_for('preview') }}">
+      <div class="form-grid">
+        <label>
+          Dia
+          <input type="text" name="day" value="{{ form_data.get('day', '') }}" required>
+        </label>
+
+        <label>
+          Mes
+          <input type="text" name="month" value="{{ form_data.get('month', '') }}" required>
+        </label>
+
+        <label>
+          Anio
+          <input type="text" name="year" value="{{ form_data.get('year', '') }}" required>
+        </label>
+
+        <label>
+          UTC
+          <input type="text" name="utc" value="{{ form_data.get('utc', '') }}" required>
+        </label>
+
+        <label>
+          LU / Indicativo contactado
+          <input type="text" name="contacted_call" value="{{ form_data.get('contacted_call', '') }}" required>
+        </label>
+
+        <label>
+          Banda / Frecuencia
+          <input type="text" name="band_frequency" value="{{ form_data.get('band_frequency', '') }}" required>
+        </label>
+
+        <label>
+          RST
+          <input type="text" name="rst" value="{{ form_data.get('rst', '') }}" required>
+        </label>
+
+        <label>
+          Modo
+          <input type="text" name="mode" value="{{ form_data.get('mode', '') }}" required>
+        </label>
+
+        <label>
+          QSL
+          <select name="qsl_type" required>
+            <option value="">Seleccione</option>
+            <option value="PSE" {% if form_data.get('qsl_type') == "PSE" %}selected{% endif %}>PSE</option>
+            <option value="THX" {% if form_data.get('qsl_type') == "THX" %}selected{% endif %}>THX</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Generar vista previa</button>
+    </form>
+  </section>
+{% endblock %}
