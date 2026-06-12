@@ -1,69 +1,82 @@
 {% extends "base.html" %}
 
 {% block title %}Generador de tarjetas QSL{% endblock %}
+{% block body_class %}qsl-form-body{% endblock %}
 
 {% block content %}
-  <section class="panel">
-    <h1>Generador de tarjetas QSL</h1>
-    <p>Cargue los datos del QSO para generar una vista previa de la tarjeta.</p>
+  <section class="qsl-form-card">
+    <header class="qsl-form-header">
+      <div class="qsl-form-icon" aria-hidden="true">
+        <span class="qsl-form-icon-symbol">&#128225;</span>
+      </div>
+      <div>
+        <h1 class="qsl-form-title">Generador de tarjetas QSL</h1>
+        <p class="qsl-form-subtitle">Cargue los datos del QSO para generar una vista previa de la tarjeta.</p>
+      </div>
+    </header>
 
     {% if error %}
       <p class="error-message">{{ error }}</p>
     {% endif %}
 
     <form class="qso-form" method="POST" action="{{ url_for('preview') }}">
-      <div class="form-grid">
-        <label>
-          Dia
-          <input type="text" name="day" value="{{ form_data.get('day', '') }}" required>
-        </label>
+      <div class="qsl-form-grid">
+        <div class="qsl-field">
+          <label for="day"><span class="qsl-field-icon" aria-hidden="true">&#128197;</span>D&iacute;a</label>
+          <input id="day" type="text" name="day" value="{{ form_data.get('day', '') }}" required>
+        </div>
 
-        <label>
-          Mes
-          <input type="text" name="month" value="{{ form_data.get('month', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="month"><span class="qsl-field-icon" aria-hidden="true">&#128197;</span>Mes</label>
+          <input id="month" type="text" name="month" value="{{ form_data.get('month', '') }}" required>
+        </div>
 
-        <label>
-          Anio
-          <input type="text" name="year" value="{{ form_data.get('year', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="year"><span class="qsl-field-icon" aria-hidden="true">&#128197;</span>A&ntilde;o</label>
+          <input id="year" type="text" name="year" value="{{ form_data.get('year', '') }}" required>
+        </div>
 
-        <label>
-          UTC
-          <input type="text" name="utc" value="{{ form_data.get('utc', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="utc"><span class="qsl-field-icon" aria-hidden="true">&#128338;</span>UTC</label>
+          <input id="utc" type="text" name="utc" value="{{ form_data.get('utc', '') }}" required>
+        </div>
 
-        <label>
-          LU / Indicativo contactado
-          <input type="text" name="contacted_call" value="{{ form_data.get('contacted_call', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="contacted_call"><span class="qsl-field-icon" aria-hidden="true">&#128100;</span>LU / Indicativo contactado</label>
+          <input id="contacted_call" type="text" name="contacted_call" value="{{ form_data.get('contacted_call', '') }}" required>
+        </div>
 
-        <label>
-          Banda / Frecuencia
-          <input type="text" name="band_frequency" value="{{ form_data.get('band_frequency', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="band_frequency"><span class="qsl-field-icon" aria-hidden="true">&#12336;&#65039;</span>Banda / Frecuencia</label>
+          <input id="band_frequency" type="text" name="band_frequency" value="{{ form_data.get('band_frequency', '') }}" required>
+        </div>
 
-        <label>
-          RST
-          <input type="text" name="rst" value="{{ form_data.get('rst', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="rst"><span class="qsl-field-icon" aria-hidden="true">&#128246;</span>RST</label>
+          <input id="rst" type="text" name="rst" value="{{ form_data.get('rst', '') }}" required>
+        </div>
 
-        <label>
-          Modo
-          <input type="text" name="mode" value="{{ form_data.get('mode', '') }}" required>
-        </label>
+        <div class="qsl-field">
+          <label for="mode"><span class="qsl-field-icon" aria-hidden="true">&#127898;&#65039;</span>Modo</label>
+          <input id="mode" type="text" name="mode" value="{{ form_data.get('mode', '') }}" required>
+        </div>
 
-        <label>
-          QSL
-          <select name="qsl_type" required>
+        <div class="qsl-field">
+          <label for="qsl_type"><span class="qsl-field-icon" aria-hidden="true">&#9881;&#65039;</span>QSL</label>
+          <select id="qsl_type" name="qsl_type" required>
             <option value="">Seleccione</option>
             <option value="PSE" {% if form_data.get('qsl_type') == "PSE" %}selected{% endif %}>PSE</option>
             <option value="THX" {% if form_data.get('qsl_type') == "THX" %}selected{% endif %}>THX</option>
           </select>
-        </label>
+        </div>
       </div>
 
-      <button type="submit">Generar vista previa</button>
+      <div class="qsl-actions">
+        <button class="qsl-primary-button" type="submit">
+          <span class="qsl-button-icon" aria-hidden="true">&#10148;</span>
+          <span>Generar vista previa</span>
+        </button>
+      </div>
     </form>
   </section>
 {% endblock %}

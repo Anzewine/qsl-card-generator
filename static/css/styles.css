@@ -13,6 +13,16 @@
   --qsl-text: #0f3558;
   --qsl-bg: #ffffff;
   --qsl-shadow: rgba(15, 63, 112, 0.14);
+  --form-bg: #06111f;
+  --form-card: rgba(8, 22, 38, 0.94);
+  --form-card-border: rgba(34, 211, 238, 0.55);
+  --form-cyan: #22d3ee;
+  --form-teal: #14b8a6;
+  --form-text: #f8fafc;
+  --form-muted: #a9b8c9;
+  --form-input-bg: rgba(3, 13, 26, 0.72);
+  --form-input-border: rgba(34, 211, 238, 0.42);
+  --form-shadow: rgba(0, 0, 0, 0.42);
 }
 
 body {
@@ -22,11 +32,44 @@ body {
   background: #f4f6f8;
 }
 
+body.qsl-form-body {
+  color: var(--form-text);
+  background:
+    linear-gradient(90deg, rgba(2, 8, 23, 0.78), rgba(2, 8, 23, 0.22) 58%, rgba(2, 8, 23, 0.08)),
+    url("../img/form-background.png"),
+    linear-gradient(135deg, #030712 0%, var(--form-bg) 48%, #020617 100%);
+  background-attachment: fixed;
+  background-position: center center;
+  background-size: cover;
+}
+
+body.qsl-preview-body {
+  color: var(--form-text);
+  background:
+    linear-gradient(90deg, rgba(2, 8, 23, 0.86), rgba(2, 8, 23, 0.34) 58%, rgba(2, 8, 23, 0.12)),
+    url("../img/form-background.png"),
+    linear-gradient(135deg, #030712 0%, var(--form-bg) 48%, #020617 100%);
+  background-attachment: fixed;
+  background-position: center center;
+  background-size: cover;
+}
+
 .page {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 32px;
+}
+
+body.qsl-form-body .page {
+  display: block;
+  padding: 32px;
+}
+
+body.qsl-preview-body .page {
+  background:
+    radial-gradient(circle at 50% 4%, rgba(34, 211, 238, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(2, 8, 23, 0.08), rgba(2, 8, 23, 0.48));
 }
 
 .panel {
@@ -54,7 +97,126 @@ body {
   width: min(100%, 1120px);
 }
 
+body.qsl-preview-body .preview-wrap {
+  width: min(100%, 1260px);
+  padding: 18px;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(8, 22, 38, 0.72), rgba(3, 13, 26, 0.56));
+  box-shadow:
+    0 24px 68px rgba(0, 0, 0, 0.32),
+    0 0 34px rgba(34, 211, 238, 0.08);
+}
+
 /* 2. Formulario */
+.qsl-form-card {
+  max-width: 1160px;
+  margin: 20px auto;
+  padding: 34px 54px 32px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--form-card-border);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(8, 22, 38, 0.88), rgba(3, 13, 26, 0.75)),
+    var(--form-card);
+  box-shadow:
+    0 24px 68px var(--form-shadow),
+    0 0 34px rgba(34, 211, 238, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.qsl-form-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.045), transparent),
+    radial-gradient(circle at 92% 22%, rgba(34, 211, 238, 0.11), transparent 24%),
+    repeating-linear-gradient(90deg, rgba(34, 211, 238, 0.03) 0 1px, transparent 1px 80px);
+  pointer-events: none;
+}
+
+.qsl-form-card::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -160px;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(34, 211, 238, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(34, 211, 238, 0.025),
+    0 0 0 82px rgba(34, 211, 238, 0.018);
+  pointer-events: none;
+}
+
+.qsl-form-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.qsl-form-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  margin-bottom: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.qsl-form-header::after {
+  content: "";
+  position: absolute;
+  left: 42%;
+  bottom: -2px;
+  width: 96px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--form-cyan), transparent);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
+}
+
+.qsl-form-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 50%;
+  color: var(--form-cyan);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.18), rgba(34, 211, 238, 0.04));
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.qsl-form-icon-symbol {
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
+}
+
+.qsl-form-title {
+  margin: 0;
+  color: var(--form-text);
+  font-size: clamp(32px, 3.2vw, 42px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.qsl-form-subtitle {
+  margin: 10px 0 0;
+  color: var(--form-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 .error-message {
   margin-top: 18px;
   padding: 12px 14px;
@@ -65,41 +227,116 @@ body {
 }
 
 .qso-form {
-  margin-top: 28px;
+  margin-top: 0;
 }
 
-.form-grid {
+.qsl-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 18px 36px;
 }
 
-label {
-  display: grid;
+.qsl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qsl-field label {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  color: #26323f;
+  color: var(--form-text);
   font-size: 14px;
   font-weight: 700;
 }
 
-input,
-select {
-  width: 100%;
-  min-height: 42px;
-  padding: 9px 10px;
-  border: 1px solid #c8d2dc;
-  border-radius: 6px;
-  color: #1f2933;
-  background: #ffffff;
-  font: inherit;
-  font-weight: 400;
+.qsl-field-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--form-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 5px;
+  background: rgba(34, 211, 238, 0.08);
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.48);
 }
 
-input:focus,
-select:focus {
-  outline: 2px solid #7aa7d9;
-  outline-offset: 2px;
-  border-color: #7aa7d9;
+.qsl-field input,
+.qsl-field select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--form-input-border);
+  border-radius: 7px;
+  color: var(--form-text);
+  background: var(--form-input-bg);
+  caret-color: var(--form-cyan);
+  color-scheme: dark;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.qsl-field input:focus,
+.qsl-field select:focus {
+  border-color: var(--form-cyan);
+  background: rgba(3, 13, 26, 0.92);
+  box-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.14),
+    0 0 18px rgba(34, 211, 238, 0.14);
+}
+
+/* Mantiene el tema dark cuando el navegador completa campos guardados. */
+.qsl-field input:-webkit-autofill,
+.qsl-field input:-webkit-autofill:hover,
+.qsl-field input:-webkit-autofill:focus,
+.qsl-field select:-webkit-autofill,
+.qsl-field select:-webkit-autofill:hover,
+.qsl-field select:-webkit-autofill:focus {
+  border-color: var(--form-input-border);
+  -webkit-text-fill-color: var(--form-text);
+  caret-color: var(--form-cyan);
+  box-shadow:
+    0 0 0 1000px rgba(3, 13, 26, 0.92) inset,
+    0 0 0 1px rgba(34, 211, 238, 0.08);
+  transition:
+    background-color 9999s ease-in-out 0s,
+    color 9999s ease-in-out 0s,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.qsl-field input:-webkit-autofill:focus,
+.qsl-field select:-webkit-autofill:focus {
+  border-color: var(--form-cyan);
+  box-shadow:
+    0 0 0 1000px rgba(3, 13, 26, 0.92) inset,
+    0 0 0 3px rgba(34, 211, 238, 0.14),
+    0 0 18px rgba(34, 211, 238, 0.14);
+}
+
+.qsl-field input:autofill,
+.qsl-field select:autofill {
+  color: var(--form-text);
+  background: rgba(3, 13, 26, 0.92);
+}
+
+.qsl-field select {
+  cursor: pointer;
+}
+
+.qsl-field select option {
+  color: #0f172a;
+  background: #ffffff;
 }
 
 /* 3. Tarjeta QSL */
@@ -116,6 +353,21 @@ select:focus {
   color: var(--qsl-text);
   background: var(--qsl-bg);
   box-shadow: 0 18px 42px var(--qsl-shadow);
+}
+
+body.qsl-preview-body .qsl-card {
+  border-color: rgba(120, 191, 232, 0.72);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(95, 182, 230, 0.22), transparent 34%),
+    linear-gradient(180deg, #edf7fb 0%, #dcecf3 48%, #d2e4ed 100%);
+  box-shadow:
+    0 22px 56px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+body.qsl-preview-body .qsl-personal,
+body.qsl-preview-body .qsl-header {
+  background: transparent;
 }
 
 .qsl-header {
@@ -157,7 +409,7 @@ select:focus {
   padding: 12px;
   border: 1px solid rgba(120, 191, 232, 0.45);
   border-radius: 16px;
-  background: var(--qsl-bg);
+  background: rgba(246, 251, 253, 0.78);
   box-shadow: 0 10px 28px rgba(15, 63, 112, 0.1);
 }
 
@@ -170,7 +422,7 @@ select:focus {
   border-radius: 14px;
   overflow: hidden;
   color: var(--qsl-text);
-  background: var(--qsl-bg);
+  background: #f6fbfd;
 }
 
 /* Column widths keep the printed QSO row stable. */
@@ -231,7 +483,7 @@ select:focus {
 .qso-table th {
   color: var(--qsl-blue-dark);
   font-weight: 700;
-  background: var(--qsl-blue-soft-2);
+  background: #eaf5fa;
 }
 
 .qso-title-row th {
@@ -256,7 +508,7 @@ select:focus {
 
 .qsl-group {
   color: var(--qsl-blue-dark) !important;
-  background: linear-gradient(180deg, var(--qsl-blue-soft), #ffffff) !important;
+  background: linear-gradient(180deg, #e2f2f9, #f3f9fc) !important;
   font-size: 14px !important;
   font-weight: 800 !important;
   text-transform: uppercase;
@@ -264,7 +516,7 @@ select:focus {
 
 .qsl-sub {
   color: var(--qsl-blue-dark) !important;
-  background: var(--qsl-blue-soft-2) !important;
+  background: #eaf5fa !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   text-transform: uppercase;
@@ -356,6 +608,73 @@ button:hover,
   margin-top: 0;
 }
 
+.qsl-actions {
+  margin-top: 24px;
+}
+
+.qsl-primary-button {
+  min-height: 52px;
+  display: inline-grid;
+  grid-template-columns: 64px auto;
+  align-items: center;
+  padding: 0 28px 0 0;
+  border: 0;
+  border-radius: 14px;
+  color: #021014;
+  background: linear-gradient(135deg, var(--form-cyan) 0%, var(--form-teal) 100%);
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow:
+    0 12px 28px rgba(20, 184, 166, 0.28),
+    0 0 20px rgba(34, 211, 238, 0.18);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+
+.qsl-button-icon {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin-right: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.58);
+  border-radius: 12px 0 0 12px;
+  background: rgba(2, 16, 20, 0.78);
+  transform: skewX(-12deg);
+  transform-origin: right center;
+  color: var(--form-cyan);
+  font-size: 24px;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+}
+
+.qsl-button-icon {
+  font-style: normal;
+}
+
+.qsl-button-icon::before {
+  content: none;
+}
+
+.qsl-button-icon::after {
+  content: none;
+}
+
+.qsl-primary-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  background: linear-gradient(135deg, var(--form-cyan) 0%, var(--form-teal) 100%);
+  box-shadow:
+    0 16px 34px rgba(20, 184, 166, 0.34),
+    0 0 26px rgba(34, 211, 238, 0.24);
+}
+
+.qsl-primary-button:active {
+  transform: translateY(0);
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 18px;
@@ -365,8 +684,46 @@ button:hover,
     padding: 22px;
   }
 
-  .form-grid {
+  .qsl-form-card {
+    margin: 16px;
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  .qsl-form-header {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+  }
+
+  .qsl-form-header::after {
+    left: 34%;
+    width: 84px;
+  }
+
+  .qsl-form-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 19px;
+  }
+
+  .qsl-form-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .qsl-form-title {
+    font-size: 32px;
+  }
+
+  .qsl-form-subtitle {
+    font-size: 16px;
+  }
+
+  .qsl-primary-button {
+    width: 100%;
+    grid-template-columns: 58px 1fr;
   }
 
   .qsl-card {
@@ -397,6 +754,12 @@ button:hover,
     background: #ffffff;
   }
 
+  body.qsl-preview-body,
+  body.qsl-preview-body .page {
+    color: var(--qsl-text);
+    background: #ffffff;
+  }
+
   *,
   *::before,
   *::after {
@@ -411,22 +774,28 @@ button:hover,
     padding: 0;
   }
 
-  .preview-wrap {
+  body.qsl-preview-body .preview-wrap {
     width: 100%;
     display: grid;
     place-items: center;
     overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
-  .qsl-card {
+  body.qsl-preview-body .qsl-card {
     width: 265mm;
     min-height: 172mm;
     height: auto;
     aspect-ratio: auto;
     margin: 0 auto;
     padding: 8mm 10mm 9mm;
-    border: 1pt solid rgba(120, 191, 232, 0.65);
-    border-radius: 5mm;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
     box-shadow: none;
     justify-content: flex-start;
     break-inside: avoid;
@@ -454,14 +823,16 @@ button:hover,
   .qso-table-section {
     margin-top: 8mm;
     padding: 3mm;
-    border: 1pt solid rgba(120, 191, 232, 0.65);
-    border-radius: 4mm;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
     box-shadow: none;
   }
 
   .qso-table {
     border: 1.5pt solid var(--qsl-blue-border);
     border-radius: 3mm;
+    background: #ffffff;
   }
 
   .qso-table th,
@@ -469,7 +840,23 @@ button:hover,
     border-right: 0.8pt solid var(--qsl-border);
     border-bottom: 0.8pt solid var(--qsl-border);
     padding: 4pt 3pt;
+    color: var(--qsl-text);
     font-size: 10pt;
+  }
+
+  .qsl-title {
+    color: #ffffff !important;
+    background: var(--qsl-blue) !important;
+  }
+
+  .qsl-group {
+    color: var(--qsl-blue-dark) !important;
+    background: linear-gradient(180deg, #e2f2f9, #f3f9fc) !important;
+  }
+
+  .qsl-sub {
+    color: var(--qsl-blue-dark) !important;
+    background: #eaf5fa !important;
   }
 
   .qso-title-row th {
