@@ -506,6 +506,14 @@ body.qsl-preview-body .qsl-header {
   text-transform: uppercase;
 }
 
+.qsl-title-qra {
+  color: inherit;
+  margin-left: 10px;
+  font-size: 1.18em;
+  font-weight: 900;
+  text-shadow: 0 1px 0 rgba(15, 63, 112, 0.22);
+}
+
 .qsl-group {
   color: var(--qsl-blue-dark) !important;
   background: linear-gradient(180deg, #e2f2f9, #f3f9fc) !important;

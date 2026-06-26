@@ -34,22 +34,18 @@
           </colgroup>
           <thead>
             <tr class="qso-title-row">
-              <th colspan="9" class="qsl-title">CONFIRM QSO WITH:</th>
-            </tr>
-            <tr>
-              <th colspan="3" class="qsl-group">DATE</th>
-              <th colspan="2" class="qsl-group">QTR</th>
-              <th rowspan="2" class="qsl-group">BANDA /<br>FRECUENCY</th>
-              <th rowspan="2" class="qsl-group">RST</th>
-              <th rowspan="2" class="qsl-group">MODE</th>
-              <th rowspan="2" class="qsl-group">QSL</th>
+              <th colspan="9" class="qsl-title">CONFIRM QSO WITH: <span class="qsl-title-qra">{{ qso.contacted_call }}</span></th>
             </tr>
             <tr>
               <th class="qsl-sub">DAY</th>
               <th class="qsl-sub">MON</th>
               <th class="qsl-sub">YEAR</th>
               <th class="qsl-sub">UTC</th>
-              <th class="qsl-sub">LU</th>
+              <th class="qsl-sub"></th>
+              <th class="qsl-sub">BANDA /<br>FRECUENCY</th>
+              <th class="qsl-sub">RST</th>
+              <th class="qsl-sub">MODE</th>
+              <th class="qsl-sub">QSL</th>
             </tr>
           </thead>
           <tbody>
@@ -58,7 +54,7 @@
               <td>{{ qso.month }}</td>
               <td>{{ qso.year }}</td>
               <td>{{ qso.utc }}</td>
-              <td>{{ qso.contacted_call }}</td>
+              <td>- -</td>
               <td>{{ qso.band_frequency }}</td>
               <td>{{ qso.rst }}</td>
               <td>{{ qso.mode }}</td>

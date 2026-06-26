@@ -17,6 +17,17 @@ QSO_FIELD_NAMES = (
 VALID_QSL_TYPES = {"PSE", "THX"}
 REQUIRED_FIELDS_ERROR = "Complete todos los campos requeridos antes de generar la vista previa."
 QSL_TYPE_ERROR = "Seleccione un tipo de QSL valido."
+DEMO_QSO_DATA = {
+    "day": "26",
+    "month": "06",
+    "year": "2026",
+    "utc": "1200",
+    "contacted_call": "LU1ABC",
+    "band_frequency": "40m",
+    "rst": "59",
+    "mode": "SSB",
+    "qsl_type": "THX",
+}
 
 
 def collect_qso_data(form_data):
@@ -53,6 +64,11 @@ def preview():
         )
 
     return render_template("preview.html", qso=qso_data)
+
+
+@app.route("/preview-demo")
+def preview_demo():
+    return render_template("preview.html", qso=DEMO_QSO_DATA)
 
 
 if __name__ == "__main__":
